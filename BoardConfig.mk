@@ -3,14 +3,14 @@
 # Product-specific compile-time definitions.
 #
 TARGET_BOARD_PLATFORM := bengal
-TARGET_BOARD_SUFFIX := _612
+TARGET_BOARD_SUFFIX := _612_32go
 TARGET_BOOTLOADER_BOARD_NAME := bengal
 
-TARGET_ARCH := arm64
+TARGET_ARCH := arm
 TARGET_ARCH_VARIANT := armv8-a
-TARGET_CPU_ABI := arm64-v8a
-TARGET_CPU_ABI2 :=
-TARGET_CPU_VARIANT := generic
+TARGET_CPU_ABI := armeabi-v7a
+TARGET_CPU_ABI2 := armeabi
+TARGET_CPU_VARIANT := cortex-a73
 
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := false
@@ -24,13 +24,13 @@ TARGET_NO_KERNEL := false
 TARGET_SIGNONLY_BOOTLOADER := true
 
 ifeq ($(TARGET_NO_KERNEL), true)
-BOARD_PREBUILT_BOOTIMAGE := device/qcom/bengal_612/boot.img
+BOARD_PREBUILT_BOOTIMAGE := device/qcom/bengal_612_32go/boot.img
 BOOT_OS_VERSION = $(PLATFORM_VERSION_LAST_STABLE)
 BOOT_SECURITY_PATCH = $(PLATFORM_SECURITY_PATCH)
 endif
 
 BOARD_RAMDISK_USE_LZ4 := true
--include $(QCPATH)/common/bengal/BoardConfigVendor.mk
+-include $(QCPATH)/common/bengal_32go/BoardConfigVendor.mk
 
 USE_OPENGL_RENDERER := true
 USESECTOOLV2 := true
@@ -79,10 +79,10 @@ ifeq ($(ENABLE_AB), true)
        BOARD_SUPER_PARTITION_SIZE := 12884901888
    endif
 
-   TARGET_RECOVERY_FSTAB := device/qcom/bengal_612/recovery_AB_dynamic_partition.fstab
+   TARGET_RECOVERY_FSTAB := device/qcom/bengal_612_32go/recovery_AB_dynamic_partition.fstab
 else
    BOARD_SUPER_PARTITION_SIZE := 6442450944
-   TARGET_RECOVERY_FSTAB := device/qcom/bengal_612/recovery_non-AB_dynamic_partition.fstab
+   TARGET_RECOVERY_FSTAB := device/qcom/bengal_612_32go/recovery_non-AB_dynamic_partition.fstab
 endif
 ifeq ($(BOARD_KERNEL_SEPARATED_DTBO),true)
    # Enable DTBO for recovery image
@@ -218,9 +218,6 @@ endif
 #Add non-hlos files to ota packages
 ADD_RADIO_FILES := true
 
-#Enable 64 bit compilation for DRM plugins
-TARGET_ENABLE_MEDIADRM_64 := true
-
 # Enable sensor multi HAL
 USE_SENSOR_MULTI_HAL := true
 
@@ -259,10 +256,10 @@ ifeq ($(TARGET_USES_QMAA), true)
 ifneq ($(TARGET_USES_QMAA_OVERRIDE_WLAN), true)
 include device/qcom/wlan/default/BoardConfigWlan.mk
 else
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/bengal_32go/BoardConfigWlan.mk
 endif
 else
-include device/qcom/wlan/bengal/BoardConfigWlan.mk
+include device/qcom/wlan/bengal_32go/BoardConfigWlan.mk
 endif
 endif
 

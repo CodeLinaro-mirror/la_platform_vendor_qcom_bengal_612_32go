@@ -16,7 +16,7 @@ VENDOR_FAILED_FILEPATHS_WHITELIST = {
 VENDOR_SHELL_WHITELIST = {
     "device/qcom/common/init/Android.mk",
     "device/qcom/common/utils.mk",
-    "device/qcom/bengal_612/BoardConfig.mk",
+    "device/qcom/bengal_612_32go/BoardConfig.mk",
     "vendor/qcom/opensource/camera-kernel/Android.mk",
     "vendor/qcom/opensource/camera-kernel/include/uapi/Android.mk",
     "vendor/qcom/opensource/mmrm-driver/Android.mk",
@@ -83,9 +83,9 @@ VENDOR_KERNEL_WHITELIST = {}
 
 VENDOR_FOREACH_WHITELIST = {
     "device/qcom/common/utils.mk",
-    "device/qcom/bengal_612/bengal_612.mk",
-    "device/qcom/wlan/bengal/BoardConfigWlan.mk",
-    "device/qcom/wlan/bengal/wlan.mk",
+    "device/qcom/bengal_612_32go/bengal_612_32go.mk",
+    "device/qcom/wlan/bengal_32go/BoardConfigWlan.mk",
+    "device/qcom/wlan/bengal_32go/wlan.mk",
     "vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk",
     "vendor/qcom/proprietary/android-perf-noship/profiles.mk",
     "vendor/qcom/proprietary/android-perf/profiles.mk",
@@ -98,7 +98,7 @@ VENDOR_FOREACH_WHITELIST = {
 
 VENDOR_MACRO_WHITELIST = {
     "device/qcom/sepolicy_vndr/SEPolicy.mk",
-    "device/qcom/wlan/bengal/BoardConfigWlan.mk",
+    "device/qcom/wlan/bengal_32go/BoardConfigWlan.mk",
     "hardware/qcom/display/config/display-product.mk",
     "hardware/qcom/media/product.mk",
     "vendor/qcom/opensource/audio-hal/primary-hal/configs/bengal/bengal.mk",
@@ -163,12 +163,12 @@ VENDOR_MACRO_WHITELIST = {
 }
 
 VENDOR_OVERRIDE_WHITELIST = {
-    "device/qcom/bengal_612/bengal_612.mk",
+    "device/qcom/bengal_612_32go/bengal_612_32go.mk",
 
 }
 
 VENDOR_SOONG_WHITELIST = {
-    "device/qcom/bengal_612/BoardConfig.mk",
+    "device/qcom/bengal_612_32go/BoardConfig.mk",
     "device/qcom/vendor-common/base.mk",
     "hardware/qcom/display/config/display-product.mk",
     "vendor/qcom/opensource/audio-hal/primary-hal/configs/audio_vendor_product.mk",
